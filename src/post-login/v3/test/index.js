@@ -32,6 +32,9 @@ class PostLoginTriggerAPIStubImpl {
     getTargetScopesAPI() {
         return this.#targetScopesAPI;
     }
+    isTargetScopesEnabled() {
+        return true;
+    }
     getUserGroups(_userId, _params) {
         return Promise.resolve({ groups: [] });
     }
@@ -190,6 +193,16 @@ const event = {
                     confidence: 'neutral',
                     details: {
                         provider: 'openai',
+                    },
+                },
+                AppAttestation: {
+                    code: 'attested',
+                    confidence: 'high',
+                    details: {
+                        platform: 'android',
+                        app_integrity: 'trusted',
+                        device_integrity: 'strong',
+                        attested_at: '2026-11-09T14:02:11Z',
                     },
                 },
             },
@@ -1285,18 +1298,16 @@ class SessionAPIImpl {
     }
 }
 
-/** Feature flag gating access to the transaction target scopes API. */
-const TRANSACTION_TARGET_SCOPES_FLAG = 'actions_pl_transaction_target_scopes';
 class TransactionAPIImpl {
     #metadataAPI;
     #targetScopesAPI;
     #event;
-    #featureFlags;
-    constructor(triggerAPI, event, featureFlags) {
+    #triggerAPI;
+    constructor(triggerAPI, event) {
+        this.#triggerAPI = triggerAPI;
         this.#metadataAPI = triggerAPI.getTransactionMetadataAPI();
         this.#targetScopesAPI = triggerAPI.getTargetScopesAPI();
         this.#event = event;
-        this.#featureFlags = featureFlags;
     }
     setMetadata(key, value) {
         this.#metadataAPI.setMetadata(key, value);
@@ -1339,7 +1350,7 @@ class TransactionAPIImpl {
     // Prevent the internal transaction target scopes API from being executed when
     // the gating feature flag is disabled. Remove this guard at GA.
     #assertFeatureEnabled() {
-        if (this.#featureFlags[TRANSACTION_TARGET_SCOPES_FLAG] !== true) {
+        if (!this.#triggerAPI.isTargetScopesEnabled()) {
             throw new Error('Method not implemented.');
         }
     }
@@ -1394,7 +1405,7 @@ class PostLoginAPIImpl {
     validation;
     rules;
     transaction;
-    constructor(event, triggerAPI, rulesContext, featureFlags) {
+    constructor(event, triggerAPI, rulesContext) {
         this.access = new AccessAPIImpl(triggerAPI, this);
         this.accessToken = new AccessTokenAPIImpl(triggerAPI, this);
         this.authentication = new AuthenticationAPIImpl(triggerAPI, this);
@@ -1411,15 +1422,12 @@ class PostLoginAPIImpl {
         this.user = new UserAPIImpl(triggerAPI, this, event);
         this.validation = new ValidationAPIImpl(triggerAPI, this);
         this.rules = new RulesAPIImpl(rulesContext);
-        this.transaction = new TransactionAPIImpl(triggerAPI, event, featureFlags);
+        this.transaction = new TransactionAPIImpl(triggerAPI, event);
     }
 }
 
 function contextToArguments(context) {
-    return [
-        context.event,
-        new PostLoginAPIImpl(context.event, context.triggerAPI, context.rules, context.featureFlags),
-    ];
+    return [context.event, new PostLoginAPIImpl(context.event, context.triggerAPI, context.rules)];
 }
 const getHandler = handler.getHandlerFactory([
     'onExecutePostLogin',
@@ -1437,7 +1445,6 @@ function getDefaultArguments() {
         event: event$1,
         triggerAPI: new PostLoginTriggerAPIStubImpl([...(event$1.transaction?.target_scopes ?? [])]),
         rules: [],
-        featureFlags: {},
     };
     return contextToArguments(context);
 }
