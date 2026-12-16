@@ -104,7 +104,9 @@ interface EventStreamAPI {
    */
   readonly cache: CacheAPI;
 }
-interface Configuration {}
+interface Configuration {
+  [configurationName: string]: string;
+}
 interface Secrets {
   [secretName: string]: string;
 }
@@ -137,7 +139,7 @@ interface Event {
     time: string;
   };
   /**
-   * @private Configuration values associated with this Action.
+   * Configuration values associated with this Action.
    */
   configuration: Configuration;
   /**

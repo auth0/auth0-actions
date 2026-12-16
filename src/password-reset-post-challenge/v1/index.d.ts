@@ -322,10 +322,12 @@ interface PasswordResetPostChallengeAPI {
 interface Secrets {
   [secretName: string]: string;
 }
-interface Configuration {}
+interface Configuration {
+  [configurationName: string]: string;
+}
 interface Event {
   /**
-   * @private Configuration values associated with this Action.
+   * Configuration values associated with this Action.
    */
   readonly configuration: Configuration;
   /** Details about authentication obtained during the password reset flow. */

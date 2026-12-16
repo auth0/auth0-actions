@@ -23,17 +23,14 @@ interface Event {
     username?: string;
   };
 }
-/** PostChangePasswordResult */
-type PostChangePasswordV1Result = {
-  [property: string]: any;
-};
 interface Secrets {
   [secretName: string]: string;
 }
 interface Context {
   secrets: Secrets;
 }
-interface Result extends PostChangePasswordV1Result {}
+/** PostChangePasswordResult */
+interface Result {}
 interface PostChangePasswordAction {
   (event: Event, context: Context): Promise<Result | undefined>;
 }

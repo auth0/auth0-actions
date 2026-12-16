@@ -144,7 +144,9 @@ type ActorParams = {
   sub: string;
   act?: NestedActor;
 } & Record<string, any>;
-interface Configuration {}
+interface Configuration {
+  [configurationName: string]: string;
+}
 interface Secrets {
   [secretName: string]: string;
 }
@@ -307,7 +309,7 @@ interface Event {
     subject_token_type: string;
   };
   /**
-   * @private Configuration values associated with this Action.
+   * Configuration values associated with this Action.
    */
   configuration: Configuration;
   /**

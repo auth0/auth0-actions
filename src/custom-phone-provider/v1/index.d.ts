@@ -126,7 +126,9 @@ interface CustomPhoneProviderAPI {
    */
   readonly notification: NotificationsAPI;
 }
-interface Configuration {}
+interface Configuration {
+  [configurationName: string]: string;
+}
 interface Secrets {
   [secretName: string]: string;
 }
@@ -307,7 +309,7 @@ interface Event {
     [key: string]: any;
   };
   /**
-   * @private Configuration values associated with this Action.
+   * Configuration values associated with this Action.
    */
   configuration: Configuration;
   /**

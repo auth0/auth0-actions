@@ -42,17 +42,14 @@ interface Event {
     username?: string;
   };
 }
-/** PostUserRegistrationV1Result */
-type PostUserRegistrationV1Result = {
-  [property: string]: any;
-};
 interface Secrets {
   [secretName: string]: string;
 }
 interface Context {
   secrets: Secrets;
 }
-interface Result extends PostUserRegistrationV1Result {}
+/** PostUserRegistrationResult */
+interface Result {}
 interface PostUserRegistrationAction {
   (event: Event, context: Context): Promise<Result | undefined>;
 }
