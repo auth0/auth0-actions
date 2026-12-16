@@ -96,7 +96,9 @@ interface CacheAPI {
   set(key: string, value: string, options?: CacheSetOptions): CacheWriteResult;
 }
 type AccessDeniedErrorCode = 'invalid_scope' | 'invalid_request' | 'server_error';
-interface Configuration {}
+interface Configuration {
+  [configurationName: string]: string;
+}
 interface Secrets {
   [secretName: string]: string;
 }
@@ -205,7 +207,7 @@ interface Event {
     target_scopes?: string[];
   };
   /**
-   * @private Configuration values associated with this Action.
+   * Configuration values associated with this Action.
    */
   configuration: Configuration;
   /**

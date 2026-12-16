@@ -95,7 +95,9 @@ interface CacheAPI {
    */
   set(key: string, value: string, options?: CacheSetOptions): CacheWriteResult;
 }
-interface Configuration {}
+interface Configuration {
+  [configurationName: string]: string;
+}
 interface Secrets {
   [secretName: string]: string;
 }
@@ -285,6 +287,7 @@ interface Event {
       | 'oauth2-access-token'
       | 'oauth2-refresh-token'
       | 'oauth2-token-exchange'
+      | 'oauth2-first-party-apps'
       | 'oidc-hybrid-profile'
       | 'samlp'
       | 'wsfed'
@@ -336,7 +339,7 @@ interface Event {
   };
   [key: string]: any;
   /**
-   * @private Configuration values associated with this Action.
+   * Configuration values associated with this Action.
    */
   configuration: Configuration;
   /**

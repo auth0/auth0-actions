@@ -139,6 +139,14 @@ const event = {
             subdivisionCode: 'WA',
             subdivisionName: 'Washington',
             timeZone: 'America/Los_Angeles',
+            city_name: 'Bellevue',
+            country_name: 'United States of America',
+            continent_code: 'NA',
+            country_code: 'US',
+            country_code3: 'USA',
+            subdivision_code: 'WA',
+            subdivision_name: 'Washington',
+            time_zone: 'America/Los_Angeles',
         },
         ip: '13.33.86.47',
         method: 'POST',
@@ -253,8 +261,8 @@ class PromptAPIImpl {
             promptOptions: resolvedPromptOptions,
         });
         if (Buffer.byteLength(JSON.stringify(resolvedPromptOptions), 'utf-8') >
-            index.MAX_RENDER_PROMPT_OPTIONS_BYTES) {
-            throw new Error(`The total size of the prompt options exceeds the limit of ${index.MAX_RENDER_PROMPT_OPTIONS_BYTES} bytes.`);
+            index.helpers.renderPrompt.MAX_RENDER_PROMPT_OPTIONS_BYTES) {
+            throw new Error(`The total size of the prompt options exceeds the limit of ${index.helpers.renderPrompt.MAX_RENDER_PROMPT_OPTIONS_BYTES} bytes.`);
         }
         this.#triggerAPI.renderPrompt(promptId, resolvedPromptOptions);
     }
