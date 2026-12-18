@@ -45,7 +45,6 @@ const event = {
             {
                 name: 'mfa',
                 timestamp: '2018-11-13T20:20:39+00:00',
-                type: 'email',
             },
         ],
         riskAssessment: {
@@ -97,10 +96,8 @@ const event = {
     },
     client: {
         client_id: 'gmOWNgklfRm4tyl5YYnl3JDSJy19h1bR',
-        external_client_id: 'https://example.com/oauth-client.json',
         metadata: {},
         name: 'All Applications',
-        external_metadata_type: 'cimd',
     },
     configuration: {},
     connection: {

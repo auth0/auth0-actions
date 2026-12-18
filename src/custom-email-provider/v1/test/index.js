@@ -24,9 +24,7 @@ const event = {
     client: {
         name: 'All Applications',
         client_id: 'gmOWNgklfRm4tyl5YYnl3JDSJy19h1bR',
-        external_client_id: 'https://example.com/oauth-client.json',
         metadata: {},
-        external_metadata_type: 'cimd',
     },
     notification: {
         message_type: 'verify_email',
@@ -94,10 +92,6 @@ const event = {
         id: 'my-org',
         metadata: {},
         name: 'MyOrg',
-    },
-    authentication: {
-        initial_flow: 'login',
-        user_exists: true,
     },
     connection: {
         id: 'con_example',

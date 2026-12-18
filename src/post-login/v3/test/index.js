@@ -155,7 +155,6 @@ const event = {
             {
                 name: 'mfa',
                 timestamp: '2018-11-13T20:20:39+00:00',
-                type: 'email',
             },
             {
                 name: 'passkey',
@@ -264,24 +263,6 @@ const event = {
             environment: 'production',
             region: 'us-west-2',
         },
-    },
-    experiment: {
-        experiment_id: 'exp_abc123',
-        variation_id: 'var_abc123',
-        variation_name: 'Treatment',
-        variation_description: 'New login experience',
-        config: {
-            theme: {
-                value: 'dark',
-            },
-            max_attempts: {
-                value: 5,
-            },
-            feature_enabled: {
-                value: true,
-            },
-        },
-        is_control: false,
     },
     organization: {
         display_name: 'My Organization',
@@ -397,23 +378,11 @@ const event = {
             foo: 'bar',
             fizz: 'buzz',
         },
-        access: 'offline',
     },
     configuration: {},
     client: {
-        authentication: {
-            type: 'self_signed_tls_client_auth',
-            certificate: {
-                raw: '-----BEGIN CERTIFICATE-----\nMIIB...\n-----END CERTIFICATE-----',
-                subject: 'CN=client.example.com',
-                subjectAltName: 'DNS:client.example.com, IP:127.0.0.1',
-                thumbprint256: 'qrvM3e7_ABEiM0RVZneImaq7zN3u_wARIjNEVWZ3iJk',
-            },
-        },
         client_id: 'gmOWNgklfRm4tyl5YYnl3JDSJy19h1bR',
-        external_client_id: 'https://example.com/oauth-client.json',
         name: 'All Applications',
-        external_metadata_type: 'cimd',
         is_first_party: true,
         metadata: {},
         refresh_token: {

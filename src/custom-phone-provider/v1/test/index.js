@@ -24,9 +24,7 @@ const event = {
     client: {
         name: 'All Applications',
         client_id: 'gmOWNgklfRm4tyl5YYnl3JDSJy19h1bR',
-        external_client_id: 'https://example.com/oauth-client.json',
         metadata: {},
-        external_metadata_type: 'cimd',
     },
     notification: {
         as_text: 'This is the text you should send, with otp: 123456',
@@ -109,10 +107,6 @@ const event = {
         id: 'my-org',
         metadata: {},
         name: 'MyOrg',
-    },
-    authentication: {
-        initial_flow: 'login',
-        user_exists: true,
     },
     connection: {
         id: 'con_example',
