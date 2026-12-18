@@ -130,24 +130,6 @@ const event = {
             region: 'us-west-2',
         },
     },
-    experiment: {
-        experiment_id: 'exp_abc123',
-        variation_id: 'var_abc123',
-        variation_name: 'Treatment',
-        variation_description: 'New login experience',
-        config: {
-            theme: {
-                value: 'dark',
-            },
-            max_attempts: {
-                value: 5,
-            },
-            feature_enabled: {
-                value: true,
-            },
-        },
-        is_control: false,
-    },
     tenant: {
         id: '{{TENANT}}',
     },
@@ -155,10 +137,8 @@ const event = {
     secrets: {},
     client: {
         client_id: 'gmOWNgklfRm4tyl5YYnl3JDSJy19h1bR',
-        external_client_id: 'https://example.com/oauth-client.json',
         metadata: {},
         name: 'All Applications',
-        external_metadata_type: 'cimd',
     },
     user: {
         app_metadata: {},

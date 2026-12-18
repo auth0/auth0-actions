@@ -53,15 +53,6 @@ const event = {
     configuration: {},
     secrets: {},
     client: {
-        authentication: {
-            type: 'self_signed_tls_client_auth',
-            certificate: {
-                raw: '-----BEGIN CERTIFICATE-----\nMIIB...\n-----END CERTIFICATE-----',
-                subject: 'CN=client.example.com',
-                subjectAltName: 'DNS:client.example.com, IP:127.0.0.1',
-                thumbprint256: 'qrvM3e7_ABEiM0RVZneImaq7zN3u_wARIjNEVWZ3iJk',
-            },
-        },
         client_id: 'client-id',
         is_first_party: true,
         name: 'A Client Application',

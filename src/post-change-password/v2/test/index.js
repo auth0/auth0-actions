@@ -103,7 +103,6 @@ const event = {
         correlation_id: 'abcefg123',
     },
     user: {
-        id: '5f7c8ec7c33c6c004bbafe82',
         user_id: 'auth0|test12345',
         email: 'j+smith@example.com',
         email_verified: true,

@@ -35,20 +35,9 @@ class CustomTokenExchangeTriggerAPIStubImpl {
 
 const event = {
     client: {
-        authentication: {
-            type: 'self_signed_tls_client_auth',
-            certificate: {
-                subject: 'CN=client.example.com',
-                thumbprint256: 'qrvM3e7_ABEiM0RVZneImaq7zN3u_wARIjNEVWZ3iJk',
-                raw: '-----BEGIN CERTIFICATE-----\nMIIB...\n-----END CERTIFICATE-----',
-                subjectAltName: 'DNS:client.example.com, IP:127.0.0.1',
-            },
-        },
         name: 'All Applications',
         client_id: 'gmOWNgklfRm4tyl5YYnl3JDSJy19h1bR',
-        external_client_id: 'https://example.com/oauth-client.json',
         metadata: {},
-        external_metadata_type: 'cimd',
     },
     tenant: {
         id: '{{TENANT}}',
@@ -127,13 +116,6 @@ const event = {
         display_name: 'My Org',
         metadata: {
             key: 'value',
-        },
-    },
-    custom_domain: {
-        domain: 'login.{{YOUR_DOMAIN}}.com',
-        domain_metadata: {
-            environment: 'production',
-            region: 'us-west-2',
         },
     },
 };

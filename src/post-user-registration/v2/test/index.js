@@ -96,24 +96,6 @@ const event = {
             region: 'us-west-2',
         },
     },
-    experiment: {
-        experiment_id: 'exp_abc123',
-        variation_id: 'var_abc123',
-        variation_name: 'Treatment',
-        variation_description: 'New login experience',
-        config: {
-            theme: {
-                value: 'dark',
-            },
-            max_attempts: {
-                value: 5,
-            },
-            feature_enabled: {
-                value: true,
-            },
-        },
-        is_control: false,
-    },
     tenant: {
         id: '{{TENANT}}',
     },
